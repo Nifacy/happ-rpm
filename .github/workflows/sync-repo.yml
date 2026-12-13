@@ -20,21 +20,53 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
+    - uses: actions/checkout@v7.0.1
+
+    - name: Setup Pages
+      id: pages
+      uses: actions/configure-pages@v5
+
     - name: Install dependencies
-      run: sudo apt-get update && sudo apt-get install -y createrepo-c
+      uses: awalsh128/cache-apt-pkgs-action@v2.0.4
+      with:
+        packages: createrepo-c
+        version: "1.0"
+
+    - name: Install jinja2-cli
+      uses: threeal/pipx-install-action@v2.0.0
+      with:
+        packages: jinja2-cli==1.0.1
 
     - name: Download package
-      env:
-        PACKAGE_URL: ${{ vars.PACKAGE_URL }}
-      run: |
-        mkdir -p public/x86_64
-        while read -r url; do
-          [ -z "$url" ] && continue
-          curl -fL --retry 3 --output-dir public/x86_64 -O "$url"
-        done <<< "$PACKAGE_URL"
+      uses: robinraju/release-downloader@v1.13
+      with:
+        repository: Happ-proxy/happ-desktop
+        latest: true
+        fileName: Happ.linux.x64.rpm
+        out-file-path: public/x86_64
 
     - name: Build metadata
       run: createrepo_c --update public/x86_64
+
+    - name: Generate repository definition
+      env:
+        REPO_ID: happ
+        REPO_NAME: Happ RPM repository
+        REPO_BASEURL: ${{ steps.pages.outputs.base_url }}/x86_64/
+        REPO_ENABLED: "1"
+        REPO_GPGCHECK: "0"
+        REPO_GPGKEY: ""
+      run: |
+        mkdir -p public
+        jinja2 --strict --trim-blocks --lstrip-blocks \
+          -D REPO_ID="$REPO_ID" \
+          -D REPO_NAME="$REPO_NAME" \
+          -D REPO_BASEURL="$REPO_BASEURL" \
+          -D REPO_ENABLED="$REPO_ENABLED" \
+          -D REPO_GPGCHECK="$REPO_GPGCHECK" \
+          -D REPO_GPGKEY="$REPO_GPGKEY" \
+          -o public/happ.repo \
+          templates/happ.repo.j2
 
     - uses: actions/upload-pages-artifact@v3
       with:

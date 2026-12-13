@@ -1,0 +1,8 @@
+[{{ REPO_ID }}]
+name={{ REPO_NAME }}
+baseurl={{ REPO_BASEURL }}
+enabled={{ REPO_ENABLED }}
+gpgcheck={{ REPO_GPGCHECK }}
+{% if REPO_GPGKEY %}
+gpgkey={{ REPO_GPGKEY }}
+{% endif %}
