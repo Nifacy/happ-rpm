@@ -32,6 +32,14 @@ To update an installed package:
 sudo dnf upgrade happ
 ```
 
+## Reporting issues and suggestions
+
+If you found a bug or have an idea for improvement, please
+[open an issue](https://github.com/Nifacy/happ-rpm/issues). Describe what
+happened, what you expected, and include any relevant details (distribution
+version, `dnf` output, package version). Suggestions for new features or
+documentation improvements are welcome as well.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).

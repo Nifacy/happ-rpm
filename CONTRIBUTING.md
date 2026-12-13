@@ -17,6 +17,14 @@ workflow:
 
 Only the `x86_64` architecture is currently supported.
 
+## Issues and suggestions
+
+If you found a bug or have an idea for improvement, please
+[open an issue](https://github.com/Nifacy/happ-rpm/issues) before starting
+larger changes. Describe the problem or proposal, include steps to reproduce
+bugs, and mention your distribution and `dnf` version when relevant. This helps
+discuss the change before any work is done.
+
 ## Making changes
 
 1. Fork the repository and create a feature branch.
